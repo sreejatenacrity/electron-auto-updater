@@ -1,0 +1,59 @@
+{
+  "name": "ecommpage",
+  "version": "1.0.0",
+  "description": "sample page",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "build:all": "electron-builder --win --mac --linux",
+    "dist": "npm run build",
+    "pack": "electron-builder --dir",
+    "publish": "electron-builder --publish=always",
+    "publish:win": "electron-builder --win --publish=always",
+    "publish:mac": "electron-builder --mac --publish=always",
+    "publish:linux": "electron-builder --linux --publish=always",
+    "release": "npm run build && npm run publish",
+    "clean": "rimraf dist"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^38.4.0",
+    "electron-builder": "^26.0.12",
+    "electron-package": "^0.1.0",
+    "rimraf": "^5.0.0"
+  },
+  "dependencies": {
+    "auto-update": "^0.0.2",
+    "electron-updater": "^6.6.2"
+  },
+  "build": {
+    "appId": "com.ecommpage.app",
+    "productName": "EcommPage",
+    "publish": {
+      "provider": "github",
+      "owner": "tenacrity",
+      "repo": "electron-auto-updater"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  }
+}
